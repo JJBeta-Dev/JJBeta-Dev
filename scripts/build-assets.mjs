@@ -385,7 +385,7 @@ const outline = (size, sw = 1.6) =>
     desc: cols.map((c) => `${c[2]}: ${c[3]}`).join(' '),
     fonts: ['display', 'body', 'mono'],
     css: `.rise{animation:rise .7s ${ease} both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}`,
-    body: `${sectionLabel('03', 'Cómo trabajo')}${body}`,
+    body: `${sectionLabel('04', 'Cómo trabajo')}${body}`,
   }))
 }
 
@@ -449,7 +449,7 @@ const outline = (size, sw = 1.6) =>
     css: `.rise{animation:rise .6s ${ease} both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}`,
-    body: `${sectionLabel('04', 'Herramientas')}${parts.join('')}`,
+    body: `${sectionLabel('05', 'Herramientas')}${parts.join('')}`,
   }))
 }
 
@@ -490,7 +490,7 @@ const outline = (size, sw = 1.6) =>
     </g>${wire}`
   }).join('')
 
-  const body = `${sectionLabel('02', 'Automatización')}
+  const body = `${sectionLabel('03', 'Automatización')}
   <g transform="translate(${W - 56 - madeW} 42)">
     <rect width="${madeW}" height="32" rx="16" fill="${color.bg}" stroke="${color.line}"/>
     ${glyph('make', 16, 7, 18)}
@@ -510,6 +510,52 @@ const outline = (size, sw = 1.6) =>
 @media (prefers-reduced-motion: no-preference){.wire{stroke-dasharray:5 5;animation:wire 1s linear infinite}}
 @keyframes wire{to{stroke-dashoffset:-10}}`,
     body,
+  }))
+}
+
+// ---------------------------------------------------------------- trabajo seleccionado
+{
+  const shot = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'sunra-hero.jpg')).toString('base64')
+  const left = 56
+  const imgW = 520
+  const imgH = Math.round(imgW * 475 / 760)
+  const imgX = W - 56 - imgW
+  const textW = imgX - left - 48
+  const tags = ['React', 'React Router', 'Tailwind CSS', 'Radix UI', 'TanStack Query', 'Zod', 'Lenis']
+  const sub = wrap(measure, 'body', 'La web de una marca mundial de motos eléctricas que llega a Colombia: selector de modelos, mapa de tiendas, catálogo de repuestos y un embudo para captar distribuidores. Diseño en Figma y desarrollo en React, con transiciones entre páginas.', 19, textW)
+  let y = 246
+  const subSvg = sub.map((l, k) => `<text x="${left}" y="${y + k * 28}" style="${font.body};font-size:19px" fill="${color.muted}">${esc(l)}</text>`).join('')
+  y += sub.length * 28 + 26
+  let tx = left
+  let ty = y
+  const chips = tags.map((t) => {
+    const w = measure('mono', t, 14) + 28
+    if (tx + w > left + textW) { tx = left; ty += 40 }
+    const g = `<g transform="translate(${tx} ${ty})"><rect width="${w}" height="28" rx="14" fill="${color.bg}" stroke="${color.line}"/><text x="14" y="19" style="${font.mono};font-size:14px" fill="${color.lilac}">${esc(t)}</text></g>`
+    tx += w + 10
+    return g
+  }).join('')
+  const H = Math.max(ty + 100, 118 + imgH + 56)
+  const linkY = ty + 82
+  const title = 'Sunra Colombia'
+
+  save('work.svg', frame({
+    h: H,
+    title: 'Trabajo seleccionado: Sunra Colombia',
+    desc: 'Sunra Colombia, sunracolombia.com. Diseño UX/UI y desarrollo Front-End de la web de una marca mundial de motos eléctricas: selector de modelos, mapa de tiendas, catálogo de repuestos y embudo para distribuidores. React, React Router, Tailwind CSS, Radix UI, TanStack Query, Zod y Lenis.',
+    fonts: ['display', 'body', 'mono'],
+    css: `.rise{animation:rise .7s ${ease} both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}`,
+    defs: `<clipPath id="shot"><rect x="${imgX}" y="108" width="${imgW}" height="${imgH}" rx="16"/></clipPath>`,
+    body: `${sectionLabel('02', 'Trabajo seleccionado')}
+  <text x="${left}" y="150" style="${font.display};font-size:46px;letter-spacing:-.02em" fill="${color.text}">${title}</text>
+  <text x="${left}" y="204" ${outline(34, 1.3)}>diseño y desarrollo</text>
+  ${subSvg}
+  ${chips}
+  <text x="${left}" y="${linkY}" style="${font.mono};font-size:15px" fill="${color.brand3}">sunracolombia.com ↗</text>
+  <g class="rise">
+    <image href="data:image/jpeg;base64,${shot}" x="${imgX}" y="108" width="${imgW}" height="${imgH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot)"/>
+    <rect x="${imgX + 0.5}" y="108.5" width="${imgW - 1}" height="${imgH - 1}" rx="16" fill="none" stroke="${color.line}"/>
+  </g>`,
   }))
 }
 
@@ -550,7 +596,7 @@ const outline = (size, sw = 1.6) =>
   const titleW = measure('display', 'Siempre en', 54) * 0.98 + 6
   const sub = wrap(measure, 'body', 'Todavía me falta mucho por aprender, y esa es la mejor parte: cada proyecto sale un poco mejor que el anterior.', 20, 480)
 
-  const body = `${sectionLabel('05', 'Changelog')}
+  const body = `${sectionLabel('06', 'Changelog')}
   <line x1="${tx}" y1="${128}" x2="${tx}" y2="${H - 40}" stroke="${color.line}"/>
   <text x="${left}" y="170" style="${font.display};font-size:54px;letter-spacing:-.02em" fill="${color.text}">Siempre en<tspan x="${left + titleW}" ${outline(54, 1.5)}>beta.</tspan></text>
   ${sub.map((l, k) => `<text x="${left}" y="${222 + k * 30}" style="${font.body};font-size:20px" fill="${color.muted}">${esc(l)}</text>`).join('')}
@@ -586,7 +632,7 @@ const outline = (size, sw = 1.6) =>
     { type: 'tine', x: 0, y: 130, angle: 0, z: 45, u: 0.993 },
     { type: 'wave', amp: 12, wave: 70 },
   ], 780, 'contact')}
-  ${sectionLabel('07', 'Contacto')}
+  ${sectionLabel('08', 'Contacto')}
   <text x="56" y="150" style="${font.display};font-size:46px;letter-spacing:-.02em" fill="${color.text}">¿Una vacante, un proyecto</text>
   <text x="56" y="206" style="${font.display};font-size:46px;letter-spacing:-.02em" fill="${color.text}">o ganas de hablar de <tspan ${outline(46, 1.4)}>diseño?</tspan></text>
   <text x="56" y="252" style="${font.body};font-size:20px" fill="${color.muted}">Escríbeme, respondo rápido. Los enlaces están justo debajo.</text>`

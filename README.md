@@ -19,10 +19,6 @@ Soy **Jerónimo Jiménez Betancur**. No me gusta elegir entre que algo se vea bi
 </p>
 
 <p align="center">
-  <a href="https://sunracolombia.com/"><img src="assets/work.svg" width="100%" alt="Trabajo seleccionado: Sunra Colombia, sunracolombia.com. Diseño UX/UI y desarrollo Front-End de la web de una marca mundial de motos eléctricas, con selector de modelos, mapa de tiendas, catálogo de repuestos y embudo para distribuidores. React, React Router, Tailwind CSS, Radix UI, TanStack Query, Zod y Lenis."></a>
-</p>
-
-<p align="center">
   <img src="assets/automation.svg" width="100%" alt="Automatización: automatizo lo repetitivo. Flujo hecho en Make: 1, Telegram recibe el mensaje o el audio de la reunión; 2, Groq lo transcribe; 3, Gemini planea la tarea, su prioridad y sugiere responsable según las habilidades del equipo; 4, Notion crea la tarea asignada; 5, Telegram confirma al equipo. También trabajo con n8n y modelos locales en Ollama.">
 </p>
 
